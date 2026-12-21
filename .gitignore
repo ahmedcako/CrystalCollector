@@ -4,7 +4,14 @@ Obj/
 Logs/
 Build/
 Builds/
+CaptureOutput/
+Capture.request
+Capture.request.done
+Capture.request.*.done
 UserSettings/
 .vs/
 *.csproj
 *.sln
+
+Build.request*
+Build.previous.done

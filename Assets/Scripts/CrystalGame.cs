@@ -42,8 +42,13 @@ public class CrystalGame : MonoBehaviour
         RenderSettings.skybox=null;
         view=Camera.main;
         if(!view){var cam=new GameObject("Main Camera");cam.tag="MainCamera";view=cam.AddComponent<Camera>();cam.AddComponent<AudioListener>();}
+        view.enabled=true;view.cullingMask=~0;view.targetDisplay=0;
+        view.rect=new Rect(0,0,1,1);view.nearClipPlane=.1f;view.farClipPlane=150;
         view.gameObject.AddComponent<ScreenFinish>();
-        var sky=new Material(Shader.Find("Skybox/Procedural"));sky.SetFloat("_SunSize",.025f);sky.SetFloat("_AtmosphereThickness",.7f);RenderSettings.skybox=sky;
+        var sky=new Material(Shader.Find("Skybox/Procedural"));
+        sky.SetColor("_SkyTint",new Color(.23f,.43f,.65f));
+        sky.SetFloat("_Exposure",.8f);sky.SetFloat("_SunSize",.025f);
+        RenderSettings.skybox=sky;
         view.clearFlags=CameraClearFlags.Skybox;view.backgroundColor=new Color(.055f,.1f,.17f);
         view.fieldOfView=55;view.orthographicSize=10;
         var sun=new GameObject("Sun"); var l=sun.AddComponent<Light>();l.type=LightType.Directional;l.intensity=1.1f;
@@ -69,7 +74,8 @@ public class CrystalGame : MonoBehaviour
         foreach(var p in positions){
             var model=Resources.Load<GameObject>("Models/Pedestal");
             if(model){
-                var baseObj=Instantiate(model,new Vector3(p.x,.15f,p.z),Quaternion.identity);
+                var baseObj=Instantiate(model,new Vector3(p.x,.15f,p.z),Quaternion.Euler(90,0,0));
+                FitPedestal(baseObj,new Vector3(p.x,.15f,p.z));
                 foreach(var renderer in baseObj.GetComponentsInChildren<Renderer>()) renderer.sharedMaterial=gold;
             }
             else Shape(PrimitiveType.Cylinder,"Pedestal",new Vector3(p.x,.15f,p.z),new Vector3(1.2f,.15f,1.2f),gold);
@@ -78,6 +84,16 @@ public class CrystalGame : MonoBehaviour
             Destroy(g.GetComponent<Collider>());g.AddComponent<BoxCollider>();gems.Add(g);
         }
         player=new GameObject("Explorer");
+        var explorerModel=Resources.Load<GameObject>("Models/Explorer");
+        if(explorerModel){
+            var skin=Instantiate(explorerModel,player.transform);
+            skin.transform.localPosition=new Vector3(0,-.85f,0);
+            var controller=Resources.Load<RuntimeAnimatorController>("Models/SkinnedExplorer");
+            explorerAnimator=skin.GetComponent<Animator>();
+            if(!explorerAnimator) explorerAnimator=skin.AddComponent<Animator>();
+            if(controller) explorerAnimator.runtimeAnimatorController=controller;
+            explorerAnimator.applyRootMotion=false;
+        } else {
         var body=Shape(PrimitiveType.Capsule,"Body",Vector3.zero,new Vector3(.65f,.85f,.65f),gold,player.transform);
         Destroy(body.GetComponent<Collider>());
         var head=Shape(PrimitiveType.Sphere,"Visor",new Vector3(0,.65f,0),Vector3.one*.42f,cyan,player.transform);
@@ -90,6 +106,7 @@ public class CrystalGame : MonoBehaviour
         }
         var controller=Resources.Load<RuntimeAnimatorController>("Animation/Explorer");
         if(controller){explorerAnimator=player.AddComponent<Animator>();explorerAnimator.runtimeAnimatorController=controller;explorerAnimator.applyRootMotion=false;}
+        }
         var panel=Shape(PrimitiveType.Cube,"Gate panel",new Vector3(0,1.5f,0),new Vector3(2.6f,3,.15f),cyan,gate.transform);
         Destroy(panel.GetComponent<Collider>());
         var clip=Resources.Load<AnimationClip>("Animation/GateOpen");
@@ -117,6 +134,18 @@ public class CrystalGame : MonoBehaviour
         for(int y=0;y<32;y++)for(int x=0;x<32;x++){float n=Mathf.Sin(x*Mathf.PI/4)*.12f;tex.SetPixel(x,y,new Color(.5f+n,.5f,1,.5f+n));}
         tex.Apply();return tex;
     }
+    void FitPedestal(GameObject model, Vector3 center)
+    {
+        var renderers=model.GetComponentsInChildren<Renderer>();
+        if(renderers.Length==0)return;
+        Bounds bounds=renderers[0].bounds;
+        foreach(var r in renderers)bounds.Encapsulate(r.bounds);
+        float diameter=Mathf.Max(bounds.size.x,bounds.size.z);
+        if(diameter>0)model.transform.localScale*=2.4f/diameter;
+        bounds=renderers[0].bounds;
+        foreach(var r in renderers)bounds.Encapsulate(r.bounds);
+        model.transform.position+=center-bounds.center;
+    }
     Texture2D MakeMetal()
     {
         var tex=new Texture2D(2,2,TextureFormat.RGBA32,true,true);
@@ -139,7 +168,8 @@ public class CrystalGame : MonoBehaviour
         }
         mesh.SetVertices(v);mesh.SetUVs(0,uv);mesh.SetTriangles(t,0);mesh.RecalculateNormals();mesh.RecalculateBounds();
         var f=new GameObject("Generated floor");f.AddComponent<MeshFilter>().sharedMesh=mesh;
-        f.AddComponent<MeshRenderer>().sharedMaterial=stone;f.AddComponent<MeshCollider>().sharedMesh=mesh;
+        f.AddComponent<MeshRenderer>().sharedMaterial=stone;
+        var ground=f.AddComponent<BoxCollider>();ground.center=new Vector3(0,-.1f,0);ground.size=new Vector3(20,.2f,20);
         var tex=new Texture2D(64,64);var pixels=new Color[4096];
         for(int y=0;y<64;y++)for(int x=0;x<64;x++) pixels[y*64+x]=(x<2||y<2)?new Color(.25f,.39f,.42f):new Color(.12f,.22f,.29f);
         tex.SetPixels(pixels);tex.Apply();tex.wrapMode=TextureWrapMode.Repeat;tex.filterMode=FilterMode.Trilinear;stone.mainTexture=tex;stone.color=Color.white;
@@ -180,6 +210,7 @@ public class CrystalGame : MonoBehaviour
         if(score==gems.Count && gateAnimation)gateAnimation.Play("GateOpen");
         var p=new GameObject("Collection sparks");p.transform.position=g.transform.position;
         var ps=p.AddComponent<ParticleSystem>();var main=ps.main;main.startLifetime=.6f;main.startSpeed=3;main.startSize=.12f;main.startColor=Color.cyan;main.maxParticles=40;
+        ps.GetComponent<ParticleSystemRenderer>().sharedMaterial=cyan;
         var emission=ps.emission;emission.rateOverTime=0;ps.Emit(25);Destroy(p,1.5f);
     }
     void PositionCamera()

@@ -4,9 +4,9 @@ using UnityEngine;
 public static class CollectorBuild
 {
     [MenuItem("Crystal Collector/Build Windows")]
-    static void Windows(){Build(BuildTarget.StandaloneWindows64,"Builds/Windows/CrystalCollector.exe");}
+    public static void Windows(){Build(BuildTarget.StandaloneWindows64,"Builds/Windows/CrystalCollector.exe");}
     [MenuItem("Crystal Collector/Build WebGL")]
-    static void Web(){Build(BuildTarget.WebGL,"Builds/WebGL");}
+    public static void Web(){Build(BuildTarget.WebGL,"Builds/WebGL");}
     static void Build(BuildTarget target,string path)
     {
         PlayerSettings.colorSpace=ColorSpace.Linear;

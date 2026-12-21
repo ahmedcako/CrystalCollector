@@ -23,7 +23,7 @@ public static class AnimationSetup
         var state=controller.layers[0].stateMachine.AddState("Movement");state.motion=tree;
         controller.layers[0].stateMachine.defaultState=state;
         var door=new AnimationClip {name="GateOpen",legacy=true};
-        AnimationUtility.SetEditorCurve(door,EditorCurveBinding.FloatCurve("",typeof(Transform),"m_LocalPosition.y"),AnimationCurve.EaseInOut(0,1.5f,1,5));
+        AnimationUtility.SetEditorCurve(door,EditorCurveBinding.FloatCurve("",typeof(Transform),"m_LocalPosition.y"),AnimationCurve.EaseInOut(0,1.5f,1,-1.6f));
         AssetDatabase.CreateAsset(door,Folder+"/GateOpen.anim");
         AssetDatabase.SaveAssets();
     }
