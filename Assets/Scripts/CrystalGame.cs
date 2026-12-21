@@ -35,11 +35,13 @@ public class CrystalGame : MonoBehaviour
         stone.shader=Shader.Find("Collector/BlinnPhong"); gold=Make(new Color(.95f,.58f,.15f),.7f);
         gold.EnableKeyword("_NORMALMAP");gold.SetTexture("_BumpMap",MakeNormal());
         gold.SetTexture("_MetallicGlossMap",MakeMetal());gold.EnableKeyword("_METALLICGLOSSMAP");
+        var brassTexture=Resources.Load<Texture2D>("Textures/PedestalAlbedo");
+        if(brassTexture){gold.mainTexture=brassTexture;gold.color=Color.white;}
         cyan=Make(new Color(.08f,.9f,.85f),.35f,1.2f);cyan.shader=Shader.Find("Collector/CrystalRim");cyan.color=new Color(.08f,.9f,.85f); dark=Make(new Color(.035f,.07f,.12f));
         RenderSettings.ambientLight=new Color(.45f,.54f,.65f);
         RenderSettings.skybox=null;
         view=Camera.main;
-        if(!view){var cam=new GameObject("Main Camera");cam.tag="MainCamera";view=cam.AddComponent<Camera>();}
+        if(!view){var cam=new GameObject("Main Camera");cam.tag="MainCamera";view=cam.AddComponent<Camera>();cam.AddComponent<AudioListener>();}
         view.gameObject.AddComponent<ScreenFinish>();
         var sky=new Material(Shader.Find("Skybox/Procedural"));sky.SetFloat("_SunSize",.025f);sky.SetFloat("_AtmosphereThickness",.7f);RenderSettings.skybox=sky;
         view.clearFlags=CameraClearFlags.Skybox;view.backgroundColor=new Color(.055f,.1f,.17f);
@@ -66,7 +68,10 @@ public class CrystalGame : MonoBehaviour
         var positions=new[]{new Vector3(-5,1.2f,-4),new Vector3(4,1.2f,-3),new Vector3(-4,1.2f,2),new Vector3(4,1.2f,4),new Vector3(0,1.2f,3)};
         foreach(var p in positions){
             var model=Resources.Load<GameObject>("Models/Pedestal");
-            if(model){var baseObj=Instantiate(model,new Vector3(p.x,.15f,p.z),Quaternion.identity);}
+            if(model){
+                var baseObj=Instantiate(model,new Vector3(p.x,.15f,p.z),Quaternion.identity);
+                foreach(var renderer in baseObj.GetComponentsInChildren<Renderer>()) renderer.sharedMaterial=gold;
+            }
             else Shape(PrimitiveType.Cylinder,"Pedestal",new Vector3(p.x,.15f,p.z),new Vector3(1.2f,.15f,1.2f),gold);
             var g=Shape(PrimitiveType.Capsule,"Crystal",p,new Vector3(.55f,1,.55f),cyan);
             g.GetComponent<MeshFilter>().sharedMesh=CrystalMesh();

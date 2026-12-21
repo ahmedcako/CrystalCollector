@@ -29,10 +29,12 @@ WASD or arrow keys move. Click a nearby crystal to select it. C switches perspec
 | Menu | CrystalGame.OnGUI | Start and restart |
 
 ## Requirements still to complete
-The Unity editor could not be launched because its licensing client did not connect. C# compilation was checked separately against Unity assemblies. Runtime behavior and shader compilation remain unverified. AnimationSetup generates clips and a blend tree on editor import. Run Source/create_pedestal.py in Blender to generate the source model and FBX. The input adapter supports the Input System when enabled and otherwise uses legacy input. Build commands set linear color space. Verify all requirements in the course PDF, particularly the rigged character, textured Blender model, baked lighting or light probes, and post-processing.
+The Unity editor could not be launched because its licensing client did not connect. C# compilation was checked separately against Unity assemblies. Runtime behavior and shader compilation remain unverified. AnimationSetup generates clips and a blend tree on editor import. The original Blender model is in Source/Pedestal.blend, with its FBX and albedo texture under Assets/Resources. Source/create_pedestal.py reproduces these files. The input adapter supports the Input System when enabled and otherwise uses legacy input. Build commands set linear color space.
+
+Verify the course requirements in Unity. In particular, confirm the character rig and blend tree, enable the Input System, and add baked lighting or light probes. Confirm post-processing and WebGL performance in a real build.
 
 ## Submission
-Add team names and student IDs, contribution details, real screenshots and GIF, demo video and live links. Build WebGL and desktop versions, test the public link, add release v1.0 and prepare slides in Docs. Use real commits from each contributor. The course requires 20 meaningful commits over several weeks. Do not fabricate history.
+The presentation is in Docs/CrystalCollector.pptx. Add team names and student IDs, contribution details, real screenshots and GIF, demo video and live links. Build WebGL and desktop versions, test the public link and add release v1.0. Use real commits from each contributor. The course requires 20 meaningful commits over several weeks. Do not fabricate history.
 
 ## Credits and AI disclosure
 The scripts, shaders, generated geometry, texture and chime were drafted with ChatGPT assistance. Review and understand them before presenting. Add licenses and links for any external assets used later.
