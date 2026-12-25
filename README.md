@@ -1,51 +1,95 @@
 # Crystal Collector
 
-A small Unity 6 computer graphics game. Collect five crystals and reach the gate.
+**Computer Graphics | Winter Semester 2026/27 | Unity Course Project**
 
-## Play
+**Team:** AHMED CAKO and BERKAN BEKJIRI
 
-Extract the Windows v1.0 ZIP and run CrystalCollector.exe. Keep the executable next to its Data folder.
+**Repository:** https://github.com/ahmedcako/CrystalCollector
 
-For the source project, open this folder in Unity Hub using **6000.0.47f1**. Open **Assets/Scenes/Collector.unity** and press Play.
+**Live WebGL:** Pending public hosting. The local WebGL build is in [WebGL](WebGL/).
 
-| Control | Action |
+**Demo:** [Narrated video](Docs/CrystalCollector-Demo.mp4)  
+**Desktop release:** v1.0 pending. The Windows build is available in the submission package.
+
+## Description
+
+Crystal Collector is a short 3D exploration game set in a crystal arena. The player moves through the arena and collects five crystals. Each collection triggers a particle effect and a sound. After the final crystal, the gate opens. The player can switch between perspective and orthographic cameras. Reaching the gate completes the game and allows a restart.
+
+## Screenshots
+
+![Arena](Docs/Screenshots/01-arena.png)
+![Collection](Docs/Screenshots/02-collect.png)
+![Sparks](Docs/Screenshots/03-sparks.png)
+![Gate](Docs/Screenshots/04-gate.png)
+
+![Gameplay](Docs/CrystalCollector-Gameplay.gif)
+
+## Controls
+
+| Input | Action |
 | --- | --- |
-| Enter / Start | Begin or restart |
-| WASD / arrow keys | Move |
-| Mouse click | Select a nearby crystal |
-| C | Switch perspective and orthographic views |
+| Enter or Start | Begin |
+| WASD or arrow keys | Move |
+| Left mouse button | Select a nearby crystal |
+| C | Switch camera projection |
+| Enter or Restart after winning | Restart |
 
-## Graphics techniques
+## Topic mapping
 
-| Topic | Implementation |
-| --- | --- |
-| Transform hierarchy and Bézier | OrbitGuide uses parent and child transforms and De Casteljau interpolation |
-| Quaternions | CrystalGame rotates the explorer with Quaternion.Slerp |
-| Projection and MVP | Camera projection toggle and UnityObjectToClipPos in the shaders |
-| Mesh and UVs | Generated floor and crystal meshes, tiled floor UVs |
-| Blender and PBR | UV-unwrapped pedestal and skinned explorer in Source, with albedo, normal and metallic maps |
-| Shading | Collector/BlinnPhong uses diffuse and specular terms, Collector/CrystalRim uses a view-dependent rim |
-| Rendering | Directional, point and spot lights, a reflection probe, tone mapping and vignette |
-| Picking and physics | Camera raycast, colliders, kinematic player and falling rigidbodies |
-| Animation | Imported skinned idle and walk clips, blend tree and eased gate animation |
-| Effects and input | Collection particles, generated chime, start menu and Input System adapter |
+The scene is `Assets/Scenes/Collector.unity`. Most arena objects are created at runtime by `Assets/Scripts/CrystalGame.cs`. Shader files are in `Assets/Resources/`.
 
-## Presentation materials
+| Requirement | Location | Implementation |
+| --- | --- | --- |
+| M: Transform hierarchy | OrbitGuide.cs, Guide parent / Guide path / Guide orb | Three levels demonstrate local and world transforms. |
+| M: Scripted transforms | CrystalGame.cs, Crystal objects | Update moves, rotates and scales crystals with elapsed time based on Time.deltaTime. |
+| M: Quaternion rotation | CrystalGame.cs, Explorer | Quaternion.Slerp interpolates toward LookRotation. Quaternion interpolation avoids Euler-angle gimbal lock. |
+| M: Projection | CrystalGame.cs, Main Camera | C toggles orthographic and perspective projections. |
+| M: MVP | CollectorLighting.shader | UnityObjectToClipPos transforms local vertices through model, view and projection into clip space. |
+| B: Vertex displacement | Not implemented | The flow shader animates UVs only. |
+| B: Manual camera | CrystalGame.cs, PositionCamera | Fixed camera orientation uses Quaternion.LookRotation. |
+| M: Blender model | Source/Pedestal.blend, Assets/Resources/Models/Pedestal.fbx | Original procedural Blender pedestal with UVs and exported mesh. |
+| M: Procedural mesh | CrystalGame.cs, BuildFloor | Mesh vertices, triangles, UVs and recalculated normals form the floor. |
+| M: Curve | OrbitGuide.cs | De Casteljau interpolation evaluates a cubic Bezier path. |
+| B: CSG / sculpting | Not implemented | No CSG or sculpting demonstration. |
+| B: Voxels / LOD | Not implemented | No voxel terrain or LOD setup. |
+| M: UV unwrapping | Source/Pedestal.blend, Pedestal.fbx | The pedestal uses a UV map for its albedo texture. |
+| M: PBR maps | CrystalGame.cs, MakeNormal / MakeMetal, PedestalAlbedo.png | Gold material uses albedo, normal and metallic maps. |
+| M: Tiling and animated UV | BuildFloor, Flow.shader | Floor UVs repeat the tile. Flow.shader scrolls UVs with time. |
+| M: Procedural texture | BuildFloor | Code generates a repeating tile texture. |
+| M: Skybox and filtering | CrystalGame.cs, Start / BuildFloor | Procedural skybox. The generated floor texture uses trilinear filtering and mipmaps. |
+| B: Render texture / decals | Not implemented | No minimap or decal blending. |
+| M: Custom shaders | CollectorLighting.shader, CrystalRim.shader | Custom lighting and view-dependent rim shaders. |
+| M: Lighting model | CollectorLighting.shader | Lambert uses saturate(dot(n,l)). Blinn-Phong uses the half vector and a gloss exponent. |
+| M: Normal mapping | CrystalGame.cs, gold material | The Standard material reads the generated normal map. |
+| M: Emission / transparency | CrystalGame.cs, cyan material | The cyan material is configured for emission. The rim shader adds a view-dependent highlight. |
+| B: Parallax / shading comparison | Not implemented | No parallax or shading-mode comparison. |
+| M: Lights and shadows | CrystalGame.cs, Sun / Crystal glow / Gate spotlight | Directional, point and spot lights illuminate the arena. The sun casts soft shadows. |
+| M: Reflection / probes | CrystalGame.cs, Arena reflection | A realtime ReflectionProbe captures the environment. Baked lighting and Light Probes are not configured. |
+| M: Linear and post-processing | ProjectSettings, ScreenFinish.cs, ScreenFinish.shader | Linear color space, MSAA setting and a custom tone/vignette pass. A Unity post-processing volume is not configured. |
+| M: Raycast | CrystalGame.cs, Update | Physics.Raycast picks nearby crystals from the camera. |
+| M: Performance | CrystalGame.cs, WebGL build | Unity renderer frustum culling is used. A complete 30 FPS benchmark has not been recorded. |
+| B: SSAO / debug menu | ScreenFinish.shader | Custom full-screen effect. No FPS debug menu. |
+| M: Keyframes and easing | Assets/Resources/Animation/GateOpen.anim, AnimationSetup.cs | Gate motion uses an eased animation curve. |
+| M: Skeleton and blend tree | Explorer.fbx, SkinnedExplorer.controller, CrystalGame.cs | Skinned explorer uses idle/walk animation with a speed blend. |
+| M: Physics | PhysicsMote.cs, CrystalGame.cs | Rigidbodies, colliders, gravity, forces and collision callbacks. |
+| M: Particles | CrystalGame.cs, Collect | Crystal collection emits sparks. |
+| B: IK / cloth / crowd | Not implemented | No IK, cloth or crowd simulation. |
+| M: Input | CollectorInput.cs | Unity Input System keyboard and mouse adapter. |
+| M: Menu and restart | CrystalGame.cs, OnGUI | Start screen, controls and restart after victory. |
+| M: Audio | CrystalGame.cs, Start / Collect | A generated sine-wave chime plays on collection. |
 
-- [Nine-slide presentation](Docs/CrystalCollector.pptx)
-- [Narrated demonstration](Docs/CrystalCollector-Demo.mp4)
-- [Gameplay GIF](Docs/CrystalCollector-Gameplay.gif)
-- [Screenshots](Docs/Screenshots/)
-- [Turkish speaking notes](Docs/Sunum-Notlari.md)
+## How to run
 
-## Build
+Use Unity 6000.0.47f1 with the Built-in Render Pipeline. Open the project in Unity Hub, open `Assets/Scenes/Collector.unity`, and press Play. The project menu contains **Crystal Collector > Build Windows** and **Build WebGL**. Install the matching WebGL Build Support module to build for browsers.
 
-Use **Crystal Collector > Build Windows** or **Build WebGL** in the Unity menu. Builds are written under Builds/. WebGL requires the matching WebGL Build Support module in Unity Hub. Both builds were completed in Unity 6000.0.47f1. The WebGL build was played through to the exit in a local browser. Public hosting has not been verified.
+## Team contribution
 
-## Submission
+AHMED CAKO and BERKAN BEKJIRI are the submitting team. Individual contributions and student IDs must be supplied by the students based on their actual work. The existing Git history contains five commits and does not establish separate student authorship.
 
-Add both students' names and IDs to the presentation, and describe their actual contributions. Publish the repository and WebGL build to the course-approved hosting location, test the public link, and create the v1.0 release with the Windows ZIP. The course asks for meaningful commits over several weeks. Record only real work and authorship.
+## Credits and licenses
 
-## Credits
+Project geometry, textures, scripts and the collection chime were generated for this project with ChatGPT assistance. Blender source files and generation scripts are in `Source/`. Unity packages and built-in shaders are subject to their respective Unity licenses. No third-party model or audio pack was used.
 
-The geometry, textures, shaders, scripts and chime were created for this project with ChatGPT assistance. Blender source files and generation scripts are in Source/. Review the implementation and be ready to explain it during the presentation.
+## AI-tool disclosure
+
+ChatGPT assisted with planning, C# and HLSL code, procedural Blender assets, documentation, presentation materials and testing. The students should review the code and be ready to explain the implementation.
