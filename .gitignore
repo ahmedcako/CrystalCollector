@@ -15,3 +15,8 @@ UserSettings/
 
 Build.request*
 Build.previous.done
+CourseSetup.request*
+CourseSetup.result
+CourseBuild.request*
+CourseBuild.result
+~$*

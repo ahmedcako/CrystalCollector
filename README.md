@@ -4,12 +4,12 @@
 
 **Team:** AHMED CAKO and BERKAN BEKJIRI
 
-**Repository:** https://github.com/ahmedcako/CrystalCollector
+**Repository:** https://github.com/ahmedcako/cg-unity-cako-bekjiri
 
-**Live WebGL:** https://ahmedcako.github.io/CrystalCollector/
+**Live WebGL:** https://ahmedcako.github.io/cg-unity-cako-bekjiri/
 
-**Demo:** [Narrated video](https://github.com/ahmedcako/CrystalCollector/blob/main/Docs/CrystalCollector-Demo.mp4)  
-**Desktop release:** [v1.0](https://github.com/ahmedcako/CrystalCollector/releases/tag/v1.0)
+**Demo:** [Narrated video](https://github.com/ahmedcako/cg-unity-cako-bekjiri/blob/main/Docs/CrystalCollector-Demo.mp4)  
+**Desktop release:** [v1.0](https://github.com/ahmedcako/cg-unity-cako-bekjiri/releases/tag/v1.0)
 
 ## Description
 
@@ -64,11 +64,11 @@ The scene is `Assets/Scenes/Collector.unity`. Most arena objects are created at 
 | M: Emission / transparency | CrystalGame.cs, cyan material | The cyan material is configured for emission. The rim shader adds a view-dependent highlight. |
 | B: Parallax / shading comparison | Not implemented | No parallax or shading-mode comparison. |
 | M: Lights and shadows | CrystalGame.cs, Sun / Crystal glow / Gate spotlight | Directional, point and spot lights illuminate the arena. The sun casts soft shadows. |
-| M: Reflection / probes | CrystalGame.cs, Arena reflection | A realtime ReflectionProbe captures the environment. Baked lighting and Light Probes are not configured. |
-| M: Linear and post-processing | ProjectSettings, ScreenFinish.cs, ScreenFinish.shader | Linear color space, MSAA setting and a custom tone/vignette pass. A Unity post-processing volume is not configured. |
+| M: Reflection / probes | CourseSceneSetup.cs, Collector.unity, Scenes/Collector/LightingData.asset | A baked reflection map and 50 baked Light Probes accompany the realtime arena ReflectionProbe. |
+| M: Linear and post-processing | ProjectSettings, CourseSceneSetup.cs, CollectorPostProfile.asset | Linear color space and MSAA are enabled. A global Unity post-processing volume provides neutral tonemapping and vignette. |
 | M: Raycast | CrystalGame.cs, Update | Physics.Raycast picks nearby crystals from the camera. |
 | M: Performance | CrystalGame.cs, WebGL build | Unity renderer frustum culling is used. A complete 30 FPS benchmark has not been recorded. |
-| B: SSAO / debug menu | ScreenFinish.shader | Custom full-screen effect. No FPS debug menu. |
+| B: SSAO / debug menu | Not implemented | The global post-processing volume provides tonemapping and vignette. |
 | M: Keyframes and easing | Assets/Resources/Animation/GateOpen.anim, AnimationSetup.cs | Gate motion uses an eased animation curve. |
 | M: Skeleton and blend tree | Explorer.fbx, SkinnedExplorer.controller, CrystalGame.cs | Skinned explorer uses idle/walk animation with a speed blend. |
 | M: Physics | PhysicsMote.cs, CrystalGame.cs | Rigidbodies, colliders, gravity, forces and collision callbacks. |
@@ -84,12 +84,14 @@ Use Unity 6000.0.47f1 with the Built-in Render Pipeline. Open the project in Uni
 
 ## Team contribution
 
-AHMED CAKO and BERKAN BEKJIRI are the submitting team. Individual contributions and student IDs must be supplied by the students based on their actual work. The existing Git history contains five commits and does not establish separate student authorship.
+AHMED CAKO and BERKAN BEKJIRI are the submitting team. Individual contributions and student IDs must be supplied by the students based on their actual work. The existing Git history does not establish separate student authorship or contributions spread across multiple weeks. Students should document their actual contributions.
 
 ## Credits and licenses
 
-Project geometry, textures, scripts and the collection chime were generated for this project with ChatGPT assistance. Blender source files and generation scripts are in `Source/`. Unity packages and built-in shaders are subject to their respective Unity licenses. No third-party model or audio pack was used.
+Project geometry, textures, scripts and the collection chime were generated for this project with ChatGPT assistance. Blender source files and generation scripts are in `Source/`. Unity packages, including Post Processing 3.4.0, and built-in shaders are subject to their respective Unity licenses. No third-party model or audio pack was used.
 
 ## AI-tool disclosure
 
 ChatGPT assisted with planning, C# and HLSL code, procedural Blender assets, documentation, presentation materials and testing. The students should review the code and be ready to explain the implementation.
+
+
