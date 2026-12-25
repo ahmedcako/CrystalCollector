@@ -6,10 +6,10 @@
 
 **Repository:** https://github.com/ahmedcako/CrystalCollector
 
-**Live WebGL:** Pending public hosting. The local WebGL build is in [WebGL](WebGL/).
+**Live WebGL:** https://ahmedcako.github.io/CrystalCollector/
 
-**Demo:** [Narrated video](Docs/CrystalCollector-Demo.mp4)  
-**Desktop release:** v1.0 pending. The Windows build is available in the submission package.
+**Demo:** [Narrated video](https://github.com/ahmedcako/CrystalCollector/blob/main/Docs/CrystalCollector-Demo.mp4)  
+**Desktop release:** [v1.0](https://github.com/ahmedcako/CrystalCollector/releases/tag/v1.0)
 
 ## Description
 

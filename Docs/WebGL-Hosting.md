@@ -1,9 +1,15 @@
 # WebGL hosting
 
-The WebGL build was tested in a local browser through the exit screen. For static hosting, use the contents of Builds/WebGL-Hosting after running Source/prepare_webgl.ps1. The separately supplied WebGL package already contains these files.
+The published game is available at https://ahmedcako.github.io/CrystalCollector/.
+The deployment workflow completed successfully and the start screen was tested in a separate browser.
 
-The repository also includes WebGL/CrystalCollector-WebGL.zip and .github/workflows/pages.yml. Select GitHub Actions under Settings > Pages, then run the Publish Crystal Collector WebGL workflow from Actions. The deployment environment displays the resulting URL.
+The repository contains WebGL/CrystalCollector-WebGL.zip and .github/workflows/pages.yml.
+GitHub Pages uses GitHub Actions as its source. The workflow extracts the build and deploys
+index.html, Build/, TemplateData/ and .nojekyll to Pages.
 
-For GitHub Pages, put index.html, Build/, TemplateData/ and .nojekyll at the root of the Pages publishing directory. Enable Pages in the repository settings and open the published address to verify it. A public address has not been created.
+To update the site, replace the WebGL ZIP with a newly tested build and push to main.
+The workflow runs automatically when the ZIP changes. It can also be run manually from Actions.
+Check the deployment result and open the live URL after each update.
 
-To test locally, run Start-WebGL.ps1 from the supplied WebGL package. It serves the game at http://127.0.0.1:8765/. Press Ctrl+C to stop it.
+The separate WebGL submission ZIP contains Start-WebGL.ps1 for local testing.
+It serves the build at http://127.0.0.1:8765/. Press Ctrl+C to stop the local server.
