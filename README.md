@@ -8,8 +8,8 @@
 
 **Live WebGL:** https://ahmedcako.github.io/cg-unity-cako-bekjiri/
 
-**Demo:** [Narrated video](https://github.com/ahmedcako/cg-unity-cako-bekjiri/blob/main/Docs/CrystalCollector-Demo.mp4)  
-**Desktop release:** [v1.0](https://github.com/ahmedcako/cg-unity-cako-bekjiri/releases/tag/v1.0)
+**Demo:** [Narrated video](https://github.com/ahmedcako/cg-unity-cako-bekjiri/releases/download/v1.1/CrystalCollector-Demo.mp4)  
+**Course files:** [v1.1 release](https://github.com/ahmedcako/cg-unity-cako-bekjiri/releases/tag/v1.1)
 
 ## Description
 
@@ -78,13 +78,17 @@ The scene is `Assets/Scenes/Collector.unity`. Most arena objects are created at 
 | M: Menu and restart | CrystalGame.cs, OnGUI | Start screen, controls and restart after victory. |
 | M: Audio | CrystalGame.cs, Start / Collect | A generated sine-wave chime plays on collection. |
 
+## Verification
+
+See [Verification](Docs/Verification.md) for completed checks and remaining course requirements.
+
 ## How to run
 
 Use Unity 6000.0.47f1 with the Built-in Render Pipeline. Open the project in Unity Hub, open `Assets/Scenes/Collector.unity`, and press Play. The project menu contains **Crystal Collector > Build Windows** and **Build WebGL**. Install the matching WebGL Build Support module to build for browsers.
 
 ## Team contribution
 
-AHMED CAKO and BERKAN BEKJIRI are the submitting team. Individual contributions and student IDs must be supplied by the students based on their actual work. The existing Git history does not establish separate student authorship or contributions spread across multiple weeks. Students should document their actual contributions.
+AHMED CAKO and BERKAN BEKJIRI are the submitting team. Individual contributions and student IDs must be supplied by the students based on their actual work. The existing Git history does not establish separate student authorship or contributions spread across multiple weeks. Changes uploaded through the account were prepared with ChatGPT assistance. Students should document their actual contributions.
 
 ## Credits and licenses
 
@@ -93,5 +97,7 @@ Project geometry, textures, scripts and the collection chime were generated for 
 ## AI-tool disclosure
 
 ChatGPT assisted with planning, C# and HLSL code, procedural Blender assets, documentation, presentation materials and testing. The students should review the code and be ready to explain the implementation.
+
+
 
 
