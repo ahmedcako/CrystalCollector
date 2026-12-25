@@ -44,7 +44,9 @@ public class CrystalGame : MonoBehaviour
         if(!view){var cam=new GameObject("Main Camera");cam.tag="MainCamera";view=cam.AddComponent<Camera>();cam.AddComponent<AudioListener>();}
         view.enabled=true;view.cullingMask=~0;view.targetDisplay=0;
         view.rect=new Rect(0,0,1,1);view.nearClipPlane=.1f;view.farClipPlane=150;
-        view.gameObject.AddComponent<ScreenFinish>();
+        QualitySettings.shadows=ShadowQuality.All;
+        QualitySettings.shadowDistance=40;
+        QualitySettings.shadowProjection=ShadowProjection.StableFit;
         var sky=new Material(Shader.Find("Skybox/Procedural"));
         sky.SetColor("_SkyTint",new Color(.23f,.43f,.65f));
         sky.SetFloat("_Exposure",.8f);sky.SetFloat("_SunSize",.025f);
@@ -53,6 +55,7 @@ public class CrystalGame : MonoBehaviour
         view.fieldOfView=55;view.orthographicSize=10;
         var sun=new GameObject("Sun"); var l=sun.AddComponent<Light>();l.type=LightType.Directional;l.intensity=1.1f;
         sun.transform.rotation=Quaternion.Euler(48,-35,0);l.shadows=LightShadows.Soft;
+        l.shadowBias=.04f;l.shadowNormalBias=.3f;
         var point=new GameObject("Crystal glow");point.transform.position=new Vector3(0,3,0);
         var pl=point.AddComponent<Light>();pl.type=LightType.Point;pl.color=Color.cyan;pl.range=9;pl.intensity=3;
         var spot=new GameObject("Gate spotlight");spot.transform.position=new Vector3(0,6,7);
