@@ -40,7 +40,7 @@ For the source project, open this folder in Unity Hub using **6000.0.47f1**. Ope
 
 ## Build
 
-Use **Crystal Collector > Build Windows** or **Build WebGL** in the Unity menu. Builds are written under Builds/. WebGL requires the matching WebGL Build Support module in Unity Hub. The Windows build was completed in Unity 6000.0.47f1. A WebGL build and public hosting have not been verified.
+Use **Crystal Collector > Build Windows** or **Build WebGL** in the Unity menu. Builds are written under Builds/. WebGL requires the matching WebGL Build Support module in Unity Hub. Both builds were completed in Unity 6000.0.47f1. The WebGL build was played through to the exit in a local browser. Public hosting has not been verified.
 
 ## Submission
 
